@@ -17,7 +17,7 @@
       "ci_run": "https://github.com/Lovest20018/GhostSam-S23/actions/runs/49001212781",
       "apk_sha256": "e7e89adb7c1a6a24d69b9a2edd40a4b82abf4c5966dc96d5f03c11843077bda2",
       "prerelease": false,
-      "device_validation": "inherits-user-reported-build65-root-and-home-reopen-success; release69-apk-not-device-tested"
+      "device_validation": "user-reported-2026-12-13-build69-install-manager-without-update-prompt-temp-root-soft-reboot-ok"
     }
   },
   "ghostsam": {

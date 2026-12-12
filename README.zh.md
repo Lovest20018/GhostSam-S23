@@ -14,7 +14,8 @@
 
 - **设备：** SM-S9110；Android 16 及后续版本；KMI `android13-5.15`。
 - 不锁定固件编号和完整内核字符串，保留运行前兼容性检查。
-- 用户已反馈 One UI 8.5 / Android 16 / `S9110ZCS8FZJ1` 上 root 和应用重开正常（build 65）。
+- 用户已反馈 One UI 8.5 / Android 16 / `S9110ZCS8FZJ1` 上 build 65 的 root 与重开正常，
+  build 69 配合管理器 3.3.2 也正常（不再提示更新内核，临时 root 与软重启可用）。
 - One UI 9 与其他 KMI 尚未验证。
 
 ## 使用方法

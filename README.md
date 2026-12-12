@@ -14,7 +14,9 @@ using DirtyFrag standalone and **KernelSU Manager 3.3.2 / UAPI 7**.
 
 - **Device:** SM-S9110; Android 16 or later; KMI `android13-5.15`.
 - Firmware identifiers and full kernel strings are not locked; runtime compatibility checks remain.
-- User-reported working: One UI 8.5 / Android 16 / `S9110ZCS8FZJ1`, including root and reopening the app (build 65).
+- User-reported working: One UI 8.5 / Android 16 / `S9110ZCS8FZJ1`, root and reopening
+  the app on build 65, and build 69 with Manager 3.3.2 (no kernel-update prompt,
+  temporary root and soft reboot).
 - One UI 9 and other KMIs have not been validated.
 
 ## Usage

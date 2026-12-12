@@ -245,7 +245,8 @@ GhostSam S23，包名保持 `com.snothin.ghostsam.s23`。
 - Release 已公开，`draft=false`、`prerelease=false`，并核对为 GitHub Latest；
   附件为 `GhostSam-S23.apk`、`BUILD-INFO.txt`、`SHA256SUMS`。
 - APK SHA-256：`e7e89adb7c1a6a24d69b9a2edd40a4b82abf4c5966dc96d5f03c11843077bda2`。
-- 本版没有新增真机验证：UAPI 7 驱动与 APK 需在设备上重新执行临时 root 流程确认；
-  One UI 9 与完整重启回归仍未覆盖。升级后需完整重启一次才会加载新驱动。
+- 本版已由用户于 2026-12-13 在 SM-S9110 上实机验证：安装 build 69 后管理器
+  3.3.2 不再提示“需要更新内核”，临时 root 获取成功，软重启后表现与 0.3.1 一致；
+  One UI 9 与完整重启后的重新获取回归仍未单独覆盖。
 
 发布后 `main` 进入 `0.3.3-dev`（build 70）。
