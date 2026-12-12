@@ -7,17 +7,17 @@
     "tag_prefix": "s23-v",
     "release_policy": "independent-releases",
     "latest_published": {
-      "tag": "s23-v0.3.1",
-      "version_name": "0.3.1",
-      "version_code": 67,
-      "source": "08b15e621c0a5c13034506873ae51e819efb8c6c",
-      "published_on": "2026-11-11",
+      "tag": "s23-v0.3.2",
+      "version_name": "0.3.2",
+      "version_code": 69,
+      "source": "2f53e6505d52b6910235b123477b22d3c1171f62",
+      "published_on": "2026-12-13",
       "publisher": "Lovest20018",
-      "release_url": "https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.1",
-      "ci_run": "https://github.com/Lovest20018/GhostSam-S23/actions/runs/42965364869",
-      "apk_sha256": "faa7e2dd7a7fa86256a7f71172e097009521aaf73b4d6ceab0c3492483a7dbf6",
+      "release_url": "https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.2",
+      "ci_run": "https://github.com/Lovest20018/GhostSam-S23/actions/runs/49001212781",
+      "apk_sha256": "e7e89adb7c1a6a24d69b9a2edd40a4b82abf4c5966dc96d5f03c11843077bda2",
       "prerelease": false,
-      "device_validation": "inherits-user-reported-build65-root-and-home-reopen-success; release67-apk-not-device-tested"
+      "device_validation": "inherits-user-reported-build65-root-and-home-reopen-success; release69-apk-not-device-tested"
     }
   },
   "ghostsam": {
@@ -46,8 +46,8 @@
     "tracking_branch": "upstream-track",
     "customization_branch": "main",
     "source_checkpoint": "5492115",
-    "known_release_tag": "s23-v0.3.1",
-    "known_release_source": "08b15e621c0a5c13034506873ae51e819efb8c6c"
+    "known_release_tag": "s23-v0.3.2",
+    "known_release_source": "2f53e6505d52b6910235b123477b22d3c1171f62"
   },
   "kernelsu": {
     "repository": "tiann/KernelSU",

@@ -1,11 +1,11 @@
 # S23 首页文案与上游同步说明
 
-更新日期：2026-11-11。
+更新日期：2026-12-13。
 
-本文描述独立维护的 S23 产品主线 `main`。当前发布源码为 `0.3.2`（build 69），
+本文描述独立维护的 S23 产品主线 `main`。当前开发源码为 `0.3.3-dev`（build 70）；
 独立产品版本与发布规则见 [S23-product-and-releases.zh.md](S23-product-and-releases.zh.md)。
-最新正式 Release 为 [0.3.1（build 67）](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.1)，
-源码 `08b15e6`，由 [完整 CI](https://github.com/Lovest20018/GhostSam-S23/actions/runs/42965364869) 构建和校验。
+最新正式 Release 为 [0.3.2（build 69）](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.2)，
+源码 `2f53e65`，由 [完整 CI](https://github.com/Lovest20018/GhostSam-S23/actions/runs/49001212781) 构建和校验。
 用户真机反馈覆盖此前 build 65 的 root 和重开状态；正式 APK 的验证范围见发布说明。
 
 仓库中英文首页均以 **GhostSam S23** 为项目展示名，介绍 S23 的目标固件、
@@ -229,3 +229,23 @@ GhostSam S23，包名保持 `com.snothin.ghostsam.s23`。
 - 应用运行源码与 0.3.0 相同，无新增真机测试。旧标签的工作流不会追溯更新，勿重跑其发布任务。
 
 发布后 `main` 进入 `0.3.2-dev`（build 68）。
+
+## 0.3.2 KernelSU 3.3.2 适配与校验
+
+2026-12-13 发布 `s23-v0.3.2`（build 69），源码 `2f53e6505d52b6910235b123477b22d3c1171f62`，发布者 `Lovest20018`。
+
+- 内核侧由 `snothin/KernelSU` 基线的 UAPI 5 切换到官方 `tiann/KernelSU` v3.3.2
+  （`fdd2012b`）的 UAPI 7；三星兼容层改由 `scripts/patches/kernelsu-samsung-332.patch`
+  提供，驱动和 ksud 从同一份已校验源码重建。
+- `scripts/prepare-kernelsu.py` 改为校验补丁摘要与补丁后 15 个源码的摘要，重复运行幂等；
+  同时修正 `restorecon.rs` 期望摘要被误写成 65 位导致构建必然失败的问题。
+- 37 项 Python 测试与 `s23-release.py --tag s23-v0.3.2` 预检通过；
+  `exploit/src/common/ksu.h` 以 NDK clang（aarch64、`-Werror`）语法检查通过。
+- [完整 CI](https://github.com/Lovest20018/GhostSam-S23/actions/runs/49001212781) 的版本、驱动、ksud、APK 与发布任务全部通过。
+- Release 已公开，`draft=false`、`prerelease=false`，并核对为 GitHub Latest；
+  附件为 `GhostSam-S23.apk`、`BUILD-INFO.txt`、`SHA256SUMS`。
+- APK SHA-256：`e7e89adb7c1a6a24d69b9a2edd40a4b82abf4c5966dc96d5f03c11843077bda2`。
+- 本版没有新增真机验证：UAPI 7 驱动与 APK 需在设备上重新执行临时 root 流程确认；
+  One UI 9 与完整重启回归仍未覆盖。升级后需完整重启一次才会加载新驱动。
+
+发布后 `main` 进入 `0.3.3-dev`（build 70）。
