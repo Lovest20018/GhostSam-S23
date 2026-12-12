@@ -7,8 +7,8 @@
 Temporary root for the China-market **Samsung Galaxy S23 (SM-S9110)**,
 using DirtyFrag standalone and **KernelSU Manager 3.3.2 / UAPI 7**.
 
-[Download 0.3.1 APK](https://github.com/Lovest20018/GhostSam-S23/releases/download/s23-v0.3.1/GhostSam-S23.apk)
-· [Release notes](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.1)
+[Download 0.3.2 APK](https://github.com/Lovest20018/GhostSam-S23/releases/download/s23-v0.3.2/GhostSam-S23.apk)
+· [Release notes](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.2)
 
 ## Compatibility
 
@@ -30,11 +30,14 @@ CI signing keys differ between builds. If Android reports a signature conflict,
 save any settings or logs you need, uninstall the old GhostSam S23, install the
 new APK, and grant su access again. Existing root can remain active.
 
-## What's new in 0.3.1
+## What's new in 0.3.2
 
-- Fixes release retries and older drafts replacing a newer GitHub Latest release.
-- Adds publication regression tests and serializes release publication.
-- Keeps 0.3.0's root status recovery, firmware compatibility policy, and redesigned ghost icon.
+- Moves the kernel side to official KernelSU `v3.3.2` with UAPI 7, restoring the
+  Samsung KDP/DEFEX compatibility layer from an audited patch.
+- Fixes the "kernel needs updating" prompt shown after upgrading to official
+  KernelSU Manager 3.3.2; the old APK embedded UAPI 5 payloads.
+- `prepare-kernelsu.py` now verifies the patch digest and post-patch source hashes.
+- Full reboot once after installing: late-load keeps the driver loaded at boot.
 
 ## Development and documentation
 

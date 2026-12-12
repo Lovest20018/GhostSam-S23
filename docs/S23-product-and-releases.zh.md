@@ -11,7 +11,8 @@ GhostSam S23 按目标 S23 固件的使用需求、验证结果和维护进度�
 - 产品名：GhostSam S23；包名：`com.snothin.ghostsam.s23`。
 - 主线：`main`；默认 Gradle 构建为 S23，原有通用构建需显式 `-Ps23Only=false`。
 - 版本唯一来源：`app/s23-version.properties`，不继承 `app/version.properties`。
-- 当前开发版：`0.3.2-dev`，`versionCode=68`；正式版 `0.3.1`（build 67）修复发布重跑与旧草稿导致的 Latest 回退。
+- 当前版本：`0.3.2`（build 69），内核侧切换到官方 KernelSU 3.3.2 / UAPI 7；
+  上一个正式版 `0.3.1`（build 67）修复发布重跑与旧草稿导致的 Latest 回退。
 - 当前开发源码不再精确匹配固件或完整内核版本，Android 要求为 SDK ≥ 36；
   仍检查 SM-S9110、`android13-5.15` KMI 和运行前兼容条件。
   FZJ1 已收到 build 64 获取 root 成功的反馈，但存在重开应用后首页状态复位的问题，

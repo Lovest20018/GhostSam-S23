@@ -7,8 +7,8 @@
 面向国行 **三星 Galaxy S23（SM-S9110）** 的临时 root 应用，
 使用 DirtyFrag standalone 与官方 **KernelSU Manager 3.3.2 / UAPI 7**。
 
-[下载 0.3.1 APK](https://github.com/Lovest20018/GhostSam-S23/releases/download/s23-v0.3.1/GhostSam-S23.apk)
-· [发布说明](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.1)
+[下载 0.3.2 APK](https://github.com/Lovest20018/GhostSam-S23/releases/download/s23-v0.3.2/GhostSam-S23.apk)
+· [发布说明](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.2)
 
 ## 支持范围
 
@@ -29,11 +29,14 @@
 不同 CI 构建的签名可能不同。若安装提示签名冲突，先保存需要的设置和日志，
 卸载旧 GhostSam S23，安装新版并在 KSU 重新授权；手机现有 root 可以保留。
 
-## 0.3.1 更新
+## 0.3.2 更新
 
-- 修复发布重跑和旧草稿覆盖较新 GitHub Latest 的问题。
-- 新增发布回归测试，发布任务串行执行。
-- 保留 0.3.0 的 root 状态恢复、固件兼容策略和新版幽灵图标。
+- 内核切换到官方 KernelSU `v3.3.2`（UAPI 7），通过审计过的补丁恢复三星
+  KDP/DEFEX 兼容层。
+- 修复升级官方 KernelSU Manager 3.3.2 后提示“需要更新内核”的问题；
+  旧 APK 内嵌的是 UAPI 5 载荷。
+- `prepare-kernelsu.py` 改为校验补丁摘要和打完补丁后的源码摘要。
+- 安装后需完整重启一次：late-load 不会替换本次启动已加载的驱动。
 
 ## 开发与文档
 

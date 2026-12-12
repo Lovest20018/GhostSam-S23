@@ -2,7 +2,7 @@
 
 更新日期：2026-11-11。
 
-本文描述独立维护的 S23 产品主线 `main`。当前开发源码为 `0.3.2-dev`（build 68），
+本文描述独立维护的 S23 产品主线 `main`。当前发布源码为 `0.3.2`（build 69），
 独立产品版本与发布规则见 [S23-product-and-releases.zh.md](S23-product-and-releases.zh.md)。
 最新正式 Release 为 [0.3.1（build 67）](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.1)，
 源码 `08b15e6`，由 [完整 CI](https://github.com/Lovest20018/GhostSam-S23/actions/runs/42965364869) 构建和校验。
