@@ -5,7 +5,7 @@
 <img src="docs/assets/ghostsam-s23-icon.svg" width="64" height="64" alt="GhostSam S23 icon">
 
 Temporary root for the China-market **Samsung Galaxy S23 (SM-S9110)**,
-using DirtyFrag standalone and **KernelSU Manager 3.3.1 / UAPI 5**.
+using DirtyFrag standalone and **KernelSU Manager 3.3.2 / UAPI 7**.
 
 [Download 0.3.1 APK](https://github.com/Lovest20018/GhostSam-S23/releases/download/s23-v0.3.1/GhostSam-S23.apk)
 · [Release notes](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.1)
@@ -19,7 +19,7 @@ using DirtyFrag standalone and **KernelSU Manager 3.3.1 / UAPI 5**.
 
 ## Usage
 
-1. Install GhostSam S23 and official KernelSU Manager 3.3.1.
+1. Install GhostSam S23 and official KernelSU Manager 3.3.2.
 2. On first use or after a full reboot, run the temporary root flow in GhostSam S23.
 3. If KSU already shows **Jailbroken**, grant **GhostSam S23** su access under **Superuser**, then return. The app verifies access and shows **KernelSU enabled**.
 
@@ -38,7 +38,7 @@ new APK, and grant su access again. Existing root can remain active.
 
 ## Development and documentation
 
-[Build guide](docs/KernelSU-3.3.1.zh.md) · [Validation and upstream maintenance](docs/Home-copy-and-upstream.zh.md) · [Release policy](docs/S23-product-and-releases.zh.md)
+[Build guide](docs/KernelSU-3.3.2.zh.md) · [Validation and upstream maintenance](docs/Home-copy-and-upstream.zh.md) · [Release policy](docs/S23-product-and-releases.zh.md)
 
 Build with [Actions → Build GhostSam S23](https://github.com/Lovest20018/GhostSam-S23/actions/workflows/kernelsu-331.yml).
 Versions are maintained independently in `app/s23-version.properties`.

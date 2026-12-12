@@ -16,8 +16,8 @@ defaults:
     shell: bash
 
 env:
-  KERNELSU_REPOSITORY: snothin/KernelSU
-  KERNELSU_REVISION: b086147e79e2725177d960e7161ba279288efc9d
+  KERNELSU_REPOSITORY: tiann/KernelSU
+  KERNELSU_REVISION: fdd2012b811825045f757d6dc502707558f140f7
   S23_KMI: android13-5.15
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
           path: KernelSU
           fetch-depth: 0
           persist-credentials: false
-      - name: Validate the native UAPI 5 and Samsung source contract
+      - name: Prepare official KernelSU 3.3.2 (UAPI 7) with Samsung compatibility
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE/KernelSU"
           python3 scripts/prepare-kernelsu.py KernelSU
@@ -167,7 +167,7 @@ jobs:
         run: |
           mkdir -p s23-payloads/ksud
           cp KernelSU/target/aarch64-linux-android/release/ksud s23-payloads/ksud/ksud
-          python3 -c 'from pathlib import Path; assert b"(uapi: 5)" in Path("s23-payloads/ksud/ksud").read_bytes(), "ksud must use UAPI 5"'
+          python3 -c 'from pathlib import Path; assert b"(uapi: 7)" in Path("s23-payloads/ksud/ksud").read_bytes(), "ksud must use UAPI 7"'
       - uses: actions/upload-artifact@v4
         with:
           name: s23-payloads
@@ -231,12 +231,13 @@ jobs:
           ghostsam_revision=$GITHUB_SHA
           kernelsu_repository=$KERNELSU_REPOSITORY
           kernelsu_revision=$KERNELSU_REVISION
+          kernelsu_patch=scripts/patches/kernelsu-samsung-332.patch
           kmi=$S23_KMI
           dfr_module=tracked helper from ghostsam_revision; unchanged by this workflow
-          uapi=5
+          uapi=7
           samsung_compat=KDP,DEFEX,RKP_NO_PATCH_TEXT
-          manager_observer=upstream-3.3.1-native-task_work
-          manager=3.3.1
+          manager_observer=upstream-3.3.2-native-task_work
+          manager=3.3.2
           model=SM-S9110
           android_min_sdk=36
           firmware_match=none
@@ -301,7 +302,7 @@ jobs:
           }.items():
               assert info[field] == os.environ[variable], field
           assert info["samsung_compat"] == "KDP,DEFEX,RKP_NO_PATCH_TEXT"
-          assert info["manager_observer"] == "upstream-3.3.1-native-task_work"
+          assert info["manager_observer"] == "upstream-3.3.2-native-task_work"
           PY
           cp "$RELEASE_NOTES" RELEASE-NOTES.md
           printf '\n构建来源：https://github.com/%s/actions/runs/%s\n源码提交：`%s`\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_SHA" >> RELEASE-NOTES.md

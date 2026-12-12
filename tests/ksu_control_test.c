@@ -4,7 +4,7 @@
 
 int main(void) {
   struct ksu_get_info_cmd info = {
-      .version = 32601,
+      .version = 32767,
       .flags = KSU_FLAG_LKM | KSU_FLAG_LATE_LOAD,
       .uapi_version = KSU_UAPI_EXPECTED,
   };
@@ -13,10 +13,10 @@ int main(void) {
   assert(ksu_control_info_valid(&info));
   info.version = 0;
   assert(!ksu_control_info_valid(&info));
-  info.version = 32601;
-  info.uapi_version = 2;
+  info.version = 32767;
+  info.uapi_version = 5;
   assert(!ksu_control_info_valid(&info));
-  info.uapi_version = 6;
+  info.uapi_version = 8;
   assert(!ksu_control_info_valid(&info));
   info.uapi_version = KSU_UAPI_EXPECTED;
   info.flags = KSU_FLAG_LKM;

@@ -25,8 +25,8 @@ def check_elf(data: bytes, elf_type: int, name: str) -> None:
 def verify(apk: Path, ksud: Path, dfr_module: Path) -> dict[str, str]:
     expected = {KSUD_ASSET: ksud.read_bytes(), DFR_ASSET: dfr_module.read_bytes()}
     check_elf(expected[KSUD_ASSET], 3, "ksud")
-    if b"(uapi: 5)" not in expected[KSUD_ASSET]:
-        raise ValueError("ksud: missing UAPI 5 build marker")
+    if b"(uapi: 7)" not in expected[KSUD_ASSET]:
+        raise ValueError("ksud: missing UAPI 7 build marker")
     check_elf(expected[DFR_ASSET], 1, "DFR module")
     if len(expected[DFR_ASSET]) < 4096 or len(expected[DFR_ASSET]) % 4:
         raise ValueError("DFR module: expected >=4096 bytes and four-byte alignment")

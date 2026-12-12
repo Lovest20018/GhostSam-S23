@@ -4,7 +4,7 @@
     <string name="s23_home_checking">Checking authorization</string>
     <string name="s23_home_checking_detail">Please wait while KernelSU and this app’s su access are checked</string>
     <string name="s23_home_manager_missing">Install KernelSU first</string>
-    <string name="s23_home_manager_missing_detail">Install official KernelSU Manager 3.3.1, then return</string>
+    <string name="s23_home_manager_missing_detail">Install official KernelSU Manager 3.3.2, then return</string>
     <string name="s23_home_ready">Ready for temporary root</string>
     <string name="s23_home_ready_detail">Tap to start on first use or after a full reboot</string>
     <string name="s23_home_working">Acquiring temporary root</string>
@@ -15,7 +15,7 @@
     <string name="s23_home_enabled_detail">Tap to open KSU, where you can perform a soft reboot</string>
     <string name="s23_home_check_grant_hint">If KSU already shows Jailbroken, there is no need to run again. Tap to open KSU, grant GhostSam S23 su access under Superuser, then return to check the status.</string>
     <string name="s23_home_grant_hint">KernelSU is loaded. Tap to grant GhostSam S23 su access under Superuser in KSU, then return. Once enabled, open KSU from Home to use soft reboot.</string>
-    <string name="settings_ksud_variant_s23">KernelSU (Manager 3.3.1 · UAPI 5)</string>
+    <string name="settings_ksud_variant_s23">KernelSU (Manager 3.3.2 · UAPI 7)</string>
     <string name="s23_target_mismatch">This S23 edition requires SM-S9110 and Android 16 or later. Device information does not match.</string>
     <string name="s23_kmi_mismatch">Current kernel KMI: %1$s. This APK bundles modules only for %2$s. Modules matching the new KMI are required.</string>
 </resources>

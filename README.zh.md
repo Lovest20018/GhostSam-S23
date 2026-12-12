@@ -5,7 +5,7 @@
 <img src="docs/assets/ghostsam-s23-icon.svg" width="64" height="64" alt="GhostSam S23 图标">
 
 面向国行 **三星 Galaxy S23（SM-S9110）** 的临时 root 应用，
-使用 DirtyFrag standalone 与官方 **KernelSU Manager 3.3.1 / UAPI 5**。
+使用 DirtyFrag standalone 与官方 **KernelSU Manager 3.3.2 / UAPI 7**。
 
 [下载 0.3.1 APK](https://github.com/Lovest20018/GhostSam-S23/releases/download/s23-v0.3.1/GhostSam-S23.apk)
 · [发布说明](https://github.com/Lovest20018/GhostSam-S23/releases/tag/s23-v0.3.1)
@@ -19,7 +19,7 @@
 
 ## 使用方法
 
-1. 安装 GhostSam S23 和官方 KernelSU Manager 3.3.1。
+1. 安装 GhostSam S23 和官方 KernelSU Manager 3.3.2。
 2. 首次使用或完整重启后，在 GhostSam S23 中获取临时 root。
 3. 如果 KSU 已显示 **“已越狱”**，在 **“超级用户”** 中授予 **GhostSam S23** su 权限，再返回应用；验证后显示 **“KernelSU 已启用”**。
 
@@ -37,7 +37,7 @@
 
 ## 开发与文档
 
-[构建说明](docs/KernelSU-3.3.1.zh.md) · [验证记录与上游维护](docs/Home-copy-and-upstream.zh.md) · [发布规则](docs/S23-product-and-releases.zh.md)
+[构建说明](docs/KernelSU-3.3.2.zh.md) · [验证记录与上游维护](docs/Home-copy-and-upstream.zh.md) · [发布规则](docs/S23-product-and-releases.zh.md)
 
 通过 [Actions → Build GhostSam S23](https://github.com/Lovest20018/GhostSam-S23/actions/workflows/kernelsu-331.yml) 构建。
 版本独立维护于 `app/s23-version.properties`；Release 附带 `BUILD-INFO.txt` 和 `SHA256SUMS`。

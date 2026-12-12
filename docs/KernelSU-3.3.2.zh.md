@@ -1,4 +1,4 @@
-# GhostSam S23：KernelSU Manager 3.3.1 兼容修复
+# GhostSam S23：KernelSU Manager 3.3.2 兼容修复
 
 当前开发源码面向以下设备范围，固件编号和完整内核版本不再精确匹配：
 
@@ -9,7 +9,7 @@
 | 系统 | Android 16 及后续版本（SDK ≥ 36） |
 | 完整内核版本 | 不再精确匹配；保留内核窗口及运行前探测 |
 | KMI | android13-5.15 |
-| 管理器 | 官方 KernelSU Manager 3.3.1 |
+| 管理器 | 官方 KernelSU Manager 3.3.2 |
 
 Android 系统版本不决定 KMI。该手机升级到 Android 16 后仍使用
 android13-5.15 内核，因此不能打包 android16-6.12 模块。
@@ -31,21 +31,27 @@ build 65 修复后，用户已于 2026-11-10 反馈 root 及重开状态正常�
 
 ## 修复内容
 
-Manager 3.3.1 要求 UAPI 5，而原 APK 的定制 ksud 及其内嵌 KernelSU
-模块使用 UAPI 2，导致首页显示“需要更新内核”。升级管理器不会替换它们。
+Manager 3.3.2 要求 UAPI 7，而此前 APK 的定制 ksud 及其内嵌 KernelSU
+模块使用 UAPI 5，导致首页显示“需要更新内核”。升级管理器不会替换它们。
 
-2026-11-10 合并 GhostSam v0.2.4 后，构建固定 `snothin/KernelSU` 的
-`kdp-s26` 分支提交 `b086147e79e2725177d960e7161ba279288efc9d`。
-该提交原生提供 UAPI 5、su 会话 FD、EVENT_SERVICES、app profile v4
-以及 Manager task_work 安装监听，因此不再应用 r3 基线的 UAPI/监听回移补丁。
-旧补丁文件保留用于追溯历史构建。
+构建基线改为官方 `tiann/KernelSU` 的 `v3.3.2` 提交
+`fdd2012b811825045f757d6dc502707558f140f7`。官方源码在三星机型上需要
+`scripts/patches/kernelsu-samsung-332.patch` 提供的兼容层：KDP/DEFEX 适配、
+`CONFIG_KSU_RKP_NO_PATCH_TEXT`、sucompat 与 selinux_hide 的 kprobe 回退、
+以及 ksud 侧的 daemon staging、`finish_install()` 与 hot-install 清理。
+补丁本身固定摘要校验，且在官方基线之后的应用范围内单独列出；其他改动一律拒绝。
 
-`scripts/prepare-kernelsu.py` 校验指定提交、工作区与关键源码摘要，拒绝
-其他提交和已修改的受跟踪源码。随后从同一份源码重建 ksud 及唯一的
+`scripts/prepare-kernelsu.py` 校验指定提交、补丁摘要、补丁涉及的文件范围
+和打完补丁后的源码摘要，随后从同一份源码重建 ksud 及唯一的
 `android13-5.15_kernelsu.ko`，保留三星 KDP/DEFEX、预置 daemon 的 staging
 和加载后的 `finish_install()`。DirtyFrag 无预置文件时继续使用其自安装路径。
 新版 ksud 在 late-load 后统一设置分区只读，配套采用上游移除
 `--ro-partitions` 参数后的 helper。
+
+3.3.2 上游在 UAPI 7 中新增 `KSU_IOCTL_LOOKUP_SYMBOLS`、
+`KSU_IOCTL_GET_UID_POLICY_SNAPSHOT` 与 `KSU_IOCTL_GET_UID_POLICY_EVENT_FD`；
+`EVENT_SERVICES`、get_info 的 ioctl 编号和结构布局未变，应用侧只需把
+期望的 UAPI 常量从 5 改为 7。
 
 新版用 `CONFIG_KSU_RKP_NO_PATCH_TEXT` 取代旧三星 RKP 开关。构建启用
 KDP、DEFEX 和该 RKP 兼容路径，并验证 `setresuid_kretprobe` 与
@@ -96,7 +102,7 @@ APK 是标准 debug 签名的测试版本。工作流验证包名、APK 签名�
 不需要上传私有 release 签名密钥。不同环境的 debug 签名可能不同，后续
 升级安装需要保持同一签名，或先卸载测试版再安装。
 
-本地构建需要先用上述流程生成 UAPI 5 ksud，再覆盖
+本地构建需要先用上述流程生成 UAPI 7 ksud，再覆盖
 `app/app/src/main/assets/payloads/ksud/ksud`，执行：
 
 ```bash
@@ -111,7 +117,7 @@ companion APK。版本标记用于发现误打包；兼容性仍依靠源码核�
 
 ## 真机验证
 
-1. 安装 S23 专用 APK 和官方 KernelSU Manager 3.3.1。
+1. 安装 S23 专用 APK 和官方 KernelSU Manager 3.3.2。
 2. **重启手机**后运行 GhostSam S23 的 standalone 安装流程。
    late-load 不会替换本次启动已经加载的旧 KernelSU，重启才能切换驱动。
 3. 检查 KernelSU Manager 是否识别驱动且不再显示“需要更新内核”。

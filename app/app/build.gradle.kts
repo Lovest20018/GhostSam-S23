@@ -202,14 +202,14 @@ val verifyPayloads by tasks.registering {
                     byteAt(4) == 2 && byteAt(5) == 1 && byteAt(16) == type &&
                     byteAt(17) == 0 && byteAt(18) == 183 && byteAt(19) == 0
                 if (!valid) throw GradleException("S23 payload must be little-endian arm64 ELF (type $type): $rel")
-                if (type == 3 && !bytes.toString(Charsets.ISO_8859_1).contains("(uapi: 5)")) {
-                    throw GradleException("S23 requires rebuilt UAPI 5 ksud; run Build GhostSam S23")
+                if (type == 3 && !bytes.toString(Charsets.ISO_8859_1).contains("(uapi: 7)")) {
+                    throw GradleException("S23 requires rebuilt UAPI 7 ksud; run Build GhostSam S23")
                 }
                 if (type == 1 && (bytes.size < 4096 || bytes.size % 4 != 0)) {
                     throw GradleException("S23 DFR module must be >= 4096 bytes and aligned to four bytes")
                 }
             }
-            logger.lifecycle("==> S23 payload check passed: android13-5.15 / UAPI 5 / standalone")
+            logger.lifecycle("==> S23 payload check passed: android13-5.15 / UAPI 7 / standalone")
             return@doLast
         }
         val series = mutableListOf<Pair<String, String>>()   // id to kmi

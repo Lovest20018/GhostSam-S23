@@ -50,10 +50,12 @@
     "known_release_source": "08b15e621c0a5c13034506873ae51e819efb8c6c"
   },
   "kernelsu": {
-    "repository": "snothin/KernelSU",
-    "revision": "b086147e79e2725177d960e7161ba279288efc9d",
-    "uapi": 5,
-    "manager": "3.3.1",
+    "repository": "tiann/KernelSU",
+    "revision": "fdd2012b811825045f757d6dc502707558f140f7",
+    "tag": "v3.3.2",
+    "patch": "scripts/patches/kernelsu-samsung-332.patch",
+    "uapi": 7,
+    "manager": "3.3.2",
     "kmi": "android13-5.15"
   },
   "device": {

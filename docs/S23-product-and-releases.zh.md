@@ -81,10 +81,12 @@ python -m unittest discover -s tests -p 'test_*.py' -v
 loader 和 helper，删除上游已移除的 companion 流程。S23 APK 仍只打包
 `android13-5.15` helper 与重建的官方 ksud。
 
-KernelSU 固定 `b086147e79e2725177d960e7161ba279288efc9d`，原生提供 UAPI 5
-和 Manager task_work 安装监听，不再应用旧基线的两个回移补丁。构建启用
-KDP、DEFEX 和 `CONFIG_KSU_RKP_NO_PATCH_TEXT`，从同一份源码重建驱动与 ksud。
-详见[合并记录](upstream/2026-11-10-v0.2.4-merge.zh.md)。
+KernelSU 固定官方 `tiann/KernelSU` 的 `v3.3.2` 提交 `fdd2012b811825045f757d6dc502707558f140f7`，
+由 `scripts/patches/kernelsu-samsung-332.patch` 提供 KDP/DEFEX、
+`CONFIG_KSU_RKP_NO_PATCH_TEXT` 与 ksud staging 等三星兼容层，UAPI 为 7。
+补丁摘要与打完补丁后的源码摘要由 `scripts/prepare-kernelsu.py` 校验，
+驱动与 ksud 从同一份已校验源码重建。旧 `snothin/KernelSU` 基线对应的
+合并记录见[历史合并记录](upstream/2026-11-10-v0.2.4-merge.zh.md)。
 
 `maintenance/s23-baseline.json` 分别记录：
 

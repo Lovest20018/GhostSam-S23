@@ -20,7 +20,7 @@ S23 构建固定使用 standalone 路径和官方 KernelSU。首页标题为 **G
 | 条件 | 主卡标题 | 主卡说明 | 点击行为 |
 | --- | --- | --- | --- |
 | 已安装管理器，正在检测本应用 su | 正在检查授权 | 请稍候，正在确认 KernelSU 和本应用 su 权限 | 等待检测，不启动执行 |
-| 未安装管理器 | 请先安装 KernelSU | 安装官方 KernelSU Manager 3.3.1 后返回 | 不启动执行 |
+| 未安装管理器 | 请先安装 KernelSU | 安装官方 KernelSU Manager 3.3.2 后返回 | 不启动执行 |
 | 未确认加载，本应用没有 su | 准备获取临时 root | 首次使用或完整重启后，点击开始 | 启动执行；启用自定义文件时先选择文件 |
 | 正在执行 | 正在获取临时 root | 请保持等待，进度见执行日志 | 进入执行页，不启动第二次执行 |
 | 已确认加载，本应用没有 su | 已加载，等待授权 | 点击打开 KSU，在“超级用户”中授权本应用 | 打开 KSU |
@@ -123,10 +123,11 @@ APK SHA-256：`b3b3a468ed1c92e82bffabad6d6b82c5a45ba06b24570f012733b35a1efa94f4`
 机器可读的基线、目标设备、KernelSU 固定版本及重点审查路径保存于
 `maintenance/s23-baseline.json`。
 
-当前 KernelSU 继续固定为 `snothin/KernelSU` 的
-`b086147e79e2725177d960e7161ba279288efc9d`，UAPI 5、Manager 3.3.1、
-KMI `android13-5.15`。build 64 合并上游时已同步该版本；build 65 的状态恢复修复
-保留此版本及 build 64 的驱动、ksud 源码和载荷。
+当前 KernelSU 固定为官方 `tiann/KernelSU` 的 `v3.3.2`
+（`fdd2012b811825045f757d6dc502707558f140f7`），由
+`scripts/patches/kernelsu-samsung-332.patch` 提供三星兼容层，UAPI 7、
+Manager 3.3.2、KMI `android13-5.15`。build 64/65 使用的是旧的 UAPI 5
+基线，其真机结论只对应那两次构建，不代表当前载荷。
 
 ## 后续审查与选择性移植
 
@@ -175,7 +176,7 @@ git switch -c s23/upstream-review
 S23 版本取自 `app/s23-version.properties`，构建不修改版本文件。
 
 完整 Android 构建仍需要仓库指定的 JDK 21、SDK 37.0、NDK 30、CMake 及同源
-UAPI 5 payload。不能使用旧资产跳过检查：
+UAPI 7 payload。不能使用旧资产跳过检查：
 
 ```powershell
 cd app

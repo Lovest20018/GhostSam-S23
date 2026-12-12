@@ -29,7 +29,7 @@ class S23ApkTest(unittest.TestCase):
         self.ksud = self.root / "ksud"
         self.module = self.root / "dfr.ko"
         self.apk = self.root / "app.apk"
-        self.ksud.write_bytes(elf(3, 64) + b"(uapi: 5)")
+        self.ksud.write_bytes(elf(3, 64) + b"(uapi: 7)")
         self.module.write_bytes(elf(1, 4096))
         self.entries = {
             checker.KSUD_ASSET: self.ksud.read_bytes(),
@@ -47,13 +47,13 @@ class S23ApkTest(unittest.TestCase):
         self.assertEqual(set(self.check()), {checker.KSUD_ASSET, checker.DFR_ASSET})
 
     def test_rejects_old_daemon_even_when_input_was_rebuilt(self):
-        self.entries[checker.KSUD_ASSET] = elf(3, 64) + b"(uapi: 2)"
+        self.entries[checker.KSUD_ASSET] = elf(3, 64) + b"(uapi: 5)"
         with self.assertRaisesRegex(ValueError, "differs"):
             self.check()
 
     def test_rejects_old_daemon_in_build_input(self):
-        self.ksud.write_bytes(elf(3, 64) + b"(uapi: 2)")
-        with self.assertRaisesRegex(ValueError, "UAPI 5"):
+        self.ksud.write_bytes(elf(3, 64) + b"(uapi: 5)")
+        with self.assertRaisesRegex(ValueError, "UAPI 7"):
             self.check()
 
     def test_rejects_extra_kmi_or_variant(self):
